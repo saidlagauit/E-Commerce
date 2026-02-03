@@ -28,6 +28,7 @@ To set up the e-commerce website locally, follow these steps:
 5. Configure the database connection by updating the database credentials in the PHP files.
 6. Open your browser and visit the website's URL to view and interact with the e-commerce site.
 7. Create new table contact used :
+
 ```sql
 CREATE TABLE `contacts` (
   `id` int(11) NOT NULL,

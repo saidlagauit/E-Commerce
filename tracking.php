@@ -71,7 +71,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['your_order'])) {
           No orders were found with the provided order number.
         </div>
       <?php
-        header('Refresh: 6; url= ' . $_SERVER['HTTP_REFERER']);
+        $redirect_url = isset($_SERVER['HTTP_REFERER']) && !empty($_SERVER['HTTP_REFERER']) ? $_SERVER['HTTP_REFERER'] : 'tracking.php';
+        echo "<script>setTimeout(function(){ window.location.href = '" . $redirect_url . "'; }, 6000);</script>";
       endif; ?>
     <?php else : ?>
       <h1>Track Your Order</h1>
