@@ -19,5 +19,5 @@ include_once $lang . 'en.php';
 include_once $tpl . 'header.php';
 
 if (!isset($noNavbar)) {
-  include $tpl . "navbar.php";
+  include $tpl . "sidebar.php";
 }

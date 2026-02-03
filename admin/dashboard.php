@@ -18,7 +18,7 @@ if (isset($_SESSION['username'])) {
 
 
             <div class="col-md-4">
-              <div class="card border-secondary">
+              <div class="card">
                 <div class="card-body">
                   <h4 class="card-title">Total Sell</h4>
                   <p class="card-text"><?php echo $totalSubtotal; ?></p>
@@ -27,9 +27,9 @@ if (isset($_SESSION['username'])) {
             </div>
 
             <div class="col-md-4">
-              <div class="card border-secondary">
+              <div class="card">
                 <div class="card-body">
-                  <h4 class="card-title">Costumers</h4>
+                  <h4 class="card-title">Customers</h4>
                   <p class="card-text"><?php echo $customersCount ?></p>
                 </div>
               </div>

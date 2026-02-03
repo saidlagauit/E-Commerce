@@ -1,6 +1,6 @@
 <?php
 session_start();
-$pageTitle = 'Product';
+$pageTitle = 'Products';
 include './init.php';
 if (isset($_SESSION['username'])) {
   $do = isset($_GET['do']) ? $_GET['do'] : 'dashboard';
@@ -19,7 +19,7 @@ if (isset($_SESSION['username'])) {
             </div>
           <?php unset($_SESSION['message']);
           endif; ?>
-          <table class="table table-bordered">
+          <table class="table table-hover">
             <thead>
               <tr>
                 <th>Product</th>

@@ -1,38 +1,122 @@
+:root {
+  --sidebar-width: 260px;
+}
+
 body {
-  font-size: 1.3rem;
+  font-size: 0.95rem;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f8f9fa;
 }
 
 a {
   text-decoration: none;
-  color: var(--bs-body-color);
+  color: inherit;
 }
 
+/* Sidebar Styles */
+.sidebar {
+  width: var(--sidebar-width);
+  min-height: 100vh;
+  background-color: #212529;
+  color: #fff;
+}
+
+.sidebar .nav-link {
+  color: rgba(255, 255, 255, 0.75);
+  padding: 0.8rem 1rem;
+  border-radius: 0.25rem;
+  margin-bottom: 0.2rem;
+  transition: all 0.3s ease;
+}
+
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+  color: #fff;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.sidebar .nav-link i {
+  width: 24px;
+  text-align: center;
+  margin-right: 8px;
+}
+
+/* Main Content */
+.main-content {
+  flex-grow: 1;
+  padding: 2rem;
+  overflow-y: auto;
+}
+
+/* Cards */
+.card {
+  border: none;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+.card-title {
+  color: #6c757d;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+.card-text {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #343a40;
+}
+
+/* Tables */
+.table {
+  background-color: #fff;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.table thead th {
+  background-color: #f1f3f5;
+  border-bottom: 2px solid #dee2e6;
+  color: #495057;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+.table td {
+  vertical-align: middle;
+}
+
+/* Images */
 img.img-avatar-product {
-  width: 4rem;
-  height: 4rem;
+  width: 3rem;
+  height: 3rem;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
-/* `sm` applies to x-small devices (portrait phones, less than 576px) */
-
-@media (max-width: 575.98px) {
+/* Headings */
+h1 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  color: #343a40;
 }
 
-/* `md` applies to small devices (landscape phones, less than 768px) */
-
-@media (max-width: 767.98px) {
-}
-
-/* `lg` applies to medium devices (tablets, less than 992px) */
-
-@media (max-width: 991.98px) {
-}
-
-/* `xl` applies to large devices (desktops, less than 1200px) */
-
-@media (max-width: 1199.98px) {
-}
-
-/* `xxl` applies to x-large devices (large desktops, less than 1400px) */
-
-@media (max-width: 1399.98px) {
+/* Buttons */
+.btn {
+  border-radius: 0.375rem;
+  padding: 0.375rem 0.75rem;
+  font-weight: 500;
 }

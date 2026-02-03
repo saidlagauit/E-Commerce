@@ -19,7 +19,7 @@ if (isset($_SESSION['username'])) {
             </div>
           <?php unset($_SESSION['message']);
           endif; ?>
-          <table class="table table-bordered">
+          <table class="table table-hover">
             <thead>
               <tr class="text-bg-light">
                 <th>Name</th>
