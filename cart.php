@@ -37,7 +37,13 @@ if ($do == 'cart') {
               <?php foreach ($cartItems as $item) : ?>
                 <tr>
                   <td><?php echo $item['product_name']; ?></td>
-                  <td><?php echo $item['quantity']; ?></td>
+                  <td>
+                    <form action="cart.php?do=update-cart" method="POST" class="d-flex">
+                      <input type="hidden" name="id" value="<?php echo $item['id']; ?>">
+                      <input type="number" name="quantity" value="<?php echo $item['quantity']; ?>" min="1" class="form-control me-2" style="width: 80px;">
+                      <button type="submit" name="update_cart" class="btn btn-primary"><i class="fa-solid fa-rotate"></i></button>
+                    </form>
+                  </td>
                   <td><?php echo $item['product_price']; ?></td>
                   <td><?php echo $item['quantity'] * $item['product_price']; ?></td>
                   <td>
@@ -310,6 +316,27 @@ if ($do == 'cart') {
     exit();
   } else {
     header('location: index.php');
+    exit();
+  }
+} elseif ($do == 'update-cart') {
+  if (isset($_POST['update_cart'])) {
+    $id = $_POST['id'];
+    $quantity = $_POST['quantity'];
+    if ($quantity > 0) {
+      foreach ($_SESSION['cart'] as $key => $item) {
+        if ($item['id'] == $id) {
+          $_SESSION['cart'][$key]['quantity'] = $quantity;
+          break;
+        }
+      }
+      show_message('Cart updated successfully.', 'success');
+    } else {
+      show_message('Quantity must be greater than 0.', 'danger');
+    }
+    header('location: cart.php');
+    exit();
+  } else {
+    header('location: cart.php');
     exit();
   }
 } elseif ($do == 'remove-product') {
