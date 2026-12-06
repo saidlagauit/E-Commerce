@@ -32,14 +32,14 @@ if (isset($_SESSION['username'])) {
             <tbody>
               <?php foreach ($customers as $customer) : ?>
                 <tr>
-                  <td><?php echo $customer['name_customer']; ?></td>
-                  <td><?php echo $customer['email_customer']; ?></td>
-                  <td><?php echo $customer['phone_customer']; ?></td>
+                  <td><?php echo htmlspecialchars($customer['name_customer'], ENT_QUOTES); ?></td>
+                  <td><?php echo htmlspecialchars($customer['email_customer'], ENT_QUOTES); ?></td>
+                  <td><?php echo htmlspecialchars($customer['phone_customer'], ENT_QUOTES); ?></td>
                   <td><?php echo $customer['date_at']; ?></td>
                   <td>
                     <form action="./edit-customers.php?do=action" method="post">
                       <input type="hidden" name="id" value="<?php echo $customer['id']; ?>">
-                      <input type="hidden" name="name_customer" value="<?php echo $customer['name_customer']; ?>">
+                      <input type="hidden" name="name_customer" value="<?php echo htmlspecialchars($customer['name_customer'], ENT_QUOTES); ?>">
                       <div class="d-grid gap-2 d-md-block">
                         <button type="submit" class="btn btn-success" name="btn_edit"><i class="fa-solid fa-pen-to-square"></i>&nbsp;Edit</button>
                         <button type="submit" class="btn btn-danger" name="btn_delete"><i class="fa-solid fa-trash"></i>&nbsp;Delete</button>
@@ -67,20 +67,20 @@ if (isset($_SESSION['username'])) {
           <div class="container">
             <a class="btn btn-light my-2" href="./edit-customers.php"><i class="fa fa-backward" aria-hidden="true"></i>&nbsp;Back</a>
             <div class="col-md-6 mx-auto">
-              <h1>Edit Customer : <?php echo $row['name_customer']; ?></h1>
+              <h1>Edit Customer : <?php echo htmlspecialchars($row['name_customer'], ENT_QUOTES); ?></h1>
               <form action="./edit-customers.php?do=update-true" method="post">
               <input type="hidden" name="id" value="<?php echo $row['id']; ?>">
                 <div class="form-group">
                   <label for="name_customer">Full Name *</label>
-                  <input type="text" name="name_customer" id="name_customer" value="<?php echo $row['name_customer']; ?>" class="form-control" required="required">
+                  <input type="text" name="name_customer" id="name_customer" value="<?php echo htmlspecialchars($row['name_customer'], ENT_QUOTES); ?>" class="form-control" required="required">
                 </div>
                 <div class="form-group">
                   <label for="phone_customer">Phone *</label>
-                  <input type="tel" name="phone_customer" id="phone_customer" value="<?php echo $row['phone_customer']; ?>" class="form-control" required="required">
+                  <input type="tel" name="phone_customer" id="phone_customer" value="<?php echo htmlspecialchars($row['phone_customer'], ENT_QUOTES); ?>" class="form-control" required="required">
                 </div>
                 <div class="form-group">
                   <label for="email_customer">Email Address *</label>
-                  <input type="email" name="email_customer" id="email_customer" value="<?php echo $row['email_customer']; ?>" class="form-control" required="required">
+                  <input type="email" name="email_customer" id="email_customer" value="<?php echo htmlspecialchars($row['email_customer'], ENT_QUOTES); ?>" class="form-control" required="required">
                 </div>
                 <button type="submit" class="btn btn-primary my-3" name="customer_update">Update</button>
               </form>
