@@ -34,7 +34,7 @@ if (isset($_SESSION['username'])) {
               <?php foreach ($Orders as $order) : ?>
                 <tr>
                   <td>
-                    <?php echo $order['orders_number'] . ' ' . $order['name_customer'] ?>
+                    <?php echo $order['orders_number'] . ' ' . htmlspecialchars($order['name_customer'], ENT_QUOTES) ?>
                   </td>
                   <td>
                     <?php echo $order['product_name'] . ' <sup class="text-success fw-bold">(Q: ' . $order['product_quantity'] . ')</sup>'; ?>
@@ -111,7 +111,7 @@ if (isset($_SESSION['username'])) {
                 $customers = $isCustomer->fetchAll(PDO::FETCH_ASSOC);
                 if (!empty($customers)) {
                   foreach ($customers as $customer) {
-                    echo '<option value="' . $customer['id'] . '">' . $customer['name_customer'] . '</option>';
+                    echo '<option value="' . $customer['id'] . '">' . htmlspecialchars($customer['name_customer'], ENT_QUOTES) . '</option>';
                   }
                 } else {
                   echo '<option value="...">...</option>';
@@ -157,7 +157,7 @@ if (isset($_SESSION['username'])) {
         <div class="container">
           <a class="btn btn-light my-2" href="./edit-orders.php"><i class="fa fa-backward" aria-hidden="true"></i>&nbsp;Back</a>
           <div class="col-md-6 mx-auto">
-            <h1>Edit Order : <?php echo $edit['orders_number'] . ' - ' . $edit['name_customer']; ?></h1>
+            <h1>Edit Order : <?php echo $edit['orders_number'] . ' - ' . htmlspecialchars($edit['name_customer'], ENT_QUOTES); ?></h1>
             <form method="POST" action="edit-orders.php?do=orders-update" enctype="multipart/form-data">
               <input type="hidden" name="id" value="<?php echo $edit['id']; ?>">
               <input type="hidden" name="orders_number" value="<?php echo $edit['orders_number']; ?>">
@@ -182,7 +182,7 @@ if (isset($_SESSION['username'])) {
               </div>
               <div class="form-group mb-3">
                 <span class="label">Note</span>
-                <textarea name="note_customer" class="form-control" rows="3"><?php echo $edit['note_customer']; ?></textarea>
+                <textarea name="note_customer" class="form-control" rows="3"><?php echo htmlspecialchars($edit['note_customer'], ENT_QUOTES); ?></textarea>
               </div>
               <button type="submit" class="btn btn-primary mb-3" name="order_update">
                 Update Order
@@ -223,16 +223,16 @@ if (isset($_SESSION['username'])) {
               <h2>Billing details</h2>
               <ul>
                 <li><strong>Full Name :</strong>
-                  <?php echo $view['name_customer']; ?>
+                  <?php echo htmlspecialchars($view['name_customer'], ENT_QUOTES); ?>
                 </li>
                 <li><strong>Email :</strong>
-                  <?php echo $view['email_customer']; ?>
+                  <?php echo htmlspecialchars($view['email_customer'], ENT_QUOTES); ?>
                 </li>
                 <li><strong>Phone :</strong>
-                  <?php echo $view['phone_customer']; ?>
+                  <?php echo htmlspecialchars($view['phone_customer'], ENT_QUOTES); ?>
                 </li>
                 <li><strong>Note :</strong>
-                  <?php echo $view['note_customer']; ?>
+                  <?php echo htmlspecialchars($view['note_customer'], ENT_QUOTES); ?>
                 </li>
               </ul>
               <div class="table-responsive">
